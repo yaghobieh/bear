@@ -1259,6 +1259,7 @@ html.dark body {
   text-decoration: none;
 }
 
+.ingot-buzz:hover .ingot-buzz__words { text-decoration: underline; }
 .ingot-buzz__words {
   font-size: clamp(1.6rem, 3vw, 2.25rem);
   font-weight: 800;

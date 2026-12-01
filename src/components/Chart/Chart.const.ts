@@ -54,3 +54,18 @@ export const DEFAULT_COLORS = [
   '#06b6d4',
   '#84cc16',
 ] as const;
+
+export const SCATTER = {
+  VIEWBOX: 100,
+  PADDING: 8,
+  BASE_RADIUS: 1.6,
+  MAX_BUBBLE_RADIUS: 5,
+  GRID_LINES: 4,
+  GRID_STROKE: 0.2,
+  AXIS_STROKE: 0.4,
+  POINT_OPACITY: 0.75,
+} as const;
+
+export const TREEMAP = {
+  MIN_LABEL_AREA: 60,
+} as const;

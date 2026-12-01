@@ -1,0 +1,72 @@
+.Bear-Stack {
+  display: flex;
+}
+
+.Bear-Stack--row {
+  flex-direction: row;
+}
+
+.Bear-Stack--column {
+  flex-direction: column;
+}
+
+.Bear-Stack--wrap {
+  flex-wrap: wrap;
+}
+
+.Bear-Stack--full {
+  width: 100%;
+}
+
+.Bear-Stack--spacing-0 { gap: 0; }
+.Bear-Stack--spacing-1 { gap: 0.25rem; }
+.Bear-Stack--spacing-2 { gap: 0.5rem; }
+.Bear-Stack--spacing-3 { gap: 0.75rem; }
+.Bear-Stack--spacing-4 { gap: 1rem; }
+.Bear-Stack--spacing-5 { gap: 1.25rem; }
+.Bear-Stack--spacing-6 { gap: 1.5rem; }
+.Bear-Stack--spacing-8 { gap: 2rem; }
+
+.Bear-Stack--align-start { align-items: flex-start; }
+.Bear-Stack--align-center { align-items: center; }
+.Bear-Stack--align-end { align-items: flex-end; }
+.Bear-Stack--align-stretch { align-items: stretch; }
+.Bear-Stack--align-baseline { align-items: baseline; }
+
+.Bear-Stack--justify-start { justify-content: flex-start; }
+.Bear-Stack--justify-center { justify-content: center; }
+.Bear-Stack--justify-end { justify-content: flex-end; }
+.Bear-Stack--justify-between { justify-content: space-between; }
+.Bear-Stack--justify-around { justify-content: space-around; }
+.Bear-Stack--justify-evenly { justify-content: space-evenly; }
+
+.Bear-OverflowList {
+  position: relative;
+  width: 100%;
+}
+
+.Bear-OverflowList__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bear-overflow-gap, 0.5rem);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.Bear-OverflowList__item,
+.Bear-OverflowList__overflow {
+  flex-shrink: 0;
+}
+
+.Bear-OverflowList__measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: var(--bear-overflow-gap, 0.5rem);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}

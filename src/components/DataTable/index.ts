@@ -1,3 +1,3 @@
 export { DataTable, createColumns } from './DataTable';
-export type { DataTableProps, DataTableColumn } from './DataTable.types';
+export type { DataTableProps, DataTableColumn, DataTableTranslations } from './DataTable.types';
 

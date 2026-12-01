@@ -313,6 +313,21 @@ const ToolCallPage = lazy(() => import('./pages/components/ToolCallPage'));
 const CategoryLandingPage = lazy(() => import('./pages/components/CategoryLanding'));
 const BackdropPage = lazy(() => import('./pages/components/Backdrop'));
 const ChipGroupPage = lazy(() => import('./pages/components/ChipGroup'));
+const StackPage = lazy(() => import('./pages/components/Stack'));
+const LabelPage = lazy(() => import('./pages/components/Label'));
+const MeterPage = lazy(() => import('./pages/components/Meter'));
+const NoSsrPage = lazy(() => import('./pages/components/NoSsr'));
+const ClickAwayListenerPage = lazy(() => import('./pages/components/ClickAwayListener'));
+const ToolbarPage = lazy(() => import('./pages/components/Toolbar'));
+const TablePage = lazy(() => import('./pages/components/Table'));
+const OverflowListPage = lazy(() => import('./pages/components/OverflowList'));
+const SplitterPage = lazy(() => import('./pages/components/Splitter'));
+const MenubarPage = lazy(() => import('./pages/components/Menubar'));
+const ScatterChartPage = lazy(() => import('./pages/components/ScatterChart'));
+const TreemapChartPage = lazy(() => import('./pages/components/TreemapChart'));
+const MonthPickerPage = lazy(() => import('./pages/components/MonthPicker'));
+const WeekPickerPage = lazy(() => import('./pages/components/WeekPicker'));
+const DateTimePickerPage = lazy(() => import('./pages/components/DateTimePicker'));
 
 // Store
 const StorePage = lazy(() => import('./pages/Store'));
@@ -502,6 +517,21 @@ function PortalLayout({
                 <Route path="/components/category/:categorySlug" element={<CategoryLandingPage />} />
                 <Route path="/components/backdrop" element={<BackdropPage />} />
                 <Route path="/components/chip-group" element={<ChipGroupPage />} />
+                <Route path="/components/stack" element={<StackPage />} />
+                <Route path="/components/label" element={<LabelPage />} />
+                <Route path="/components/meter" element={<MeterPage />} />
+                <Route path="/components/no-ssr" element={<NoSsrPage />} />
+                <Route path="/components/click-away-listener" element={<ClickAwayListenerPage />} />
+                <Route path="/components/toolbar" element={<ToolbarPage />} />
+                <Route path="/components/table" element={<TablePage />} />
+                <Route path="/components/overflow-list" element={<OverflowListPage />} />
+                <Route path="/components/splitter" element={<SplitterPage />} />
+                <Route path="/components/menubar" element={<MenubarPage />} />
+                <Route path="/components/scatter-chart" element={<ScatterChartPage />} />
+                <Route path="/components/treemap-chart" element={<TreemapChartPage />} />
+                <Route path="/components/month-picker" element={<MonthPickerPage />} />
+                <Route path="/components/week-picker" element={<WeekPickerPage />} />
+                <Route path="/components/date-time-picker" element={<DateTimePickerPage />} />
                 <Route path="/components/container" element={<ContainerPage />} />
                 <Route path="/components/grid" element={<GridPage />} />
                 <Route path="/components/flex" element={<FlexPage />} />

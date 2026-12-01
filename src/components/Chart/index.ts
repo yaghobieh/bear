@@ -4,6 +4,8 @@ export { LineChart } from './LineChart';
 export { PieChart } from './PieChart';
 export { RadarChart } from './RadarChart';
 export { FunnelChart } from './FunnelChart';
+export { ScatterChart } from './ScatterChart';
+export { TreemapChart } from './TreemapChart';
 export type {
   ChartProps,
   BarChartProps,
@@ -11,6 +13,11 @@ export type {
   PieChartProps,
   RadarChartProps,
   FunnelChartProps,
+  ScatterChartProps,
+  ScatterPoint,
+  ScatterSeries,
+  TreemapChartProps,
+  TreemapNode,
   ChartDataPoint,
   ChartType,
   ChartMotion,

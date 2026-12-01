@@ -245,6 +245,7 @@ const TabsPage: FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr><td className="px-4 py-3">Tabs</td><td className="px-4 py-3 font-mono text-bear-600">orientation</td><td className="px-4 py-3 text-gray-600 dark:text-gray-400"><code>'horizontal' | 'vertical'</code></td><td className="px-4 py-3 text-gray-600 dark:text-gray-400">New in 1.3.8. Vertical lists tabs beside the panels. Arrow, Home and End keys move focus in the list</td></tr>
               <tr><td className="px-4 py-3 font-mono text-bear-600">Tab</td><td className="px-4 py-3 font-mono text-bear-600">id</td><td className="px-4 py-3 text-gray-600 dark:text-gray-400"><code>string</code></td><td className="px-4 py-3 text-gray-600 dark:text-gray-400">Required. Matches <code className="text-xs">tabId</code> on TabPanel</td></tr>
               <tr><td className="px-4 py-3">Tab</td><td className="px-4 py-3 font-mono text-bear-600">disabled</td><td className="px-4 py-3 text-gray-600 dark:text-gray-400"><code>boolean</code></td><td className="px-4 py-3 text-gray-600 dark:text-gray-400">-</td></tr>
               <tr><td className="px-4 py-3">Tab</td><td className="px-4 py-3 font-mono text-bear-600">icon</td><td className="px-4 py-3 text-gray-600 dark:text-gray-400"><code>ReactNode</code></td><td className="px-4 py-3 text-gray-600 dark:text-gray-400">-</td></tr>

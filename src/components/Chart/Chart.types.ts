@@ -74,3 +74,73 @@ export interface PieChartProps extends Omit<ChartProps, 'type'> {
 export type RadarChartProps = Omit<ChartProps, 'type'>;
 
 export type FunnelChartProps = Omit<ChartProps, 'type'>;
+
+export interface ScatterPoint {
+  x: number;
+  y: number;
+  label?: string;
+  /** Relative bubble size; defaults to a uniform dot. */
+  size?: number;
+  color?: string;
+}
+
+export interface ScatterSeries {
+  id: string;
+  label: string;
+  color?: string;
+  points: ScatterPoint[];
+}
+
+export interface ScatterChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  testId?: string;
+  series: ScatterSeries[];
+  height?: number;
+  showGrid?: boolean;
+  showAxes?: boolean;
+  /** Accessible description of the chart. */
+  ariaLabel?: string;
+  onPointClick?: (point: ScatterPoint, seriesId: string) => void;
+}
+
+export interface TreemapNode {
+  label: string;
+  value: number;
+  color?: string;
+}
+
+export interface TreemapChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  testId?: string;
+  data: TreemapNode[];
+  height?: number;
+  showLabels?: boolean;
+  showValues?: boolean;
+  ariaLabel?: string;
+  onNodeClick?: (node: TreemapNode, index: number) => void;
+}
+
+export interface TreemapRect {
+  node: TreemapNode;
+  index: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface TreemapItem {
+  node: TreemapNode;
+  index: number;
+}
+
+export interface TreemapArea {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface TreemapCellTextProps {
+  node: TreemapNode;
+  visible: boolean;
+  showValue: boolean;
+}

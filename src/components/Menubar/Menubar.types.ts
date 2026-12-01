@@ -33,5 +33,14 @@ export interface MenubarDropdownProps {
   labelledBy: string;
   onSelect: (item: MenubarItem) => void;
   onClose: () => void;
-  onMove: (direction: 1 | -1) => void;
+  onMove: (direction: MenubarDirection) => void;
+}
+
+export type MenubarDirection = 1 | -1;
+
+export type MenubarFocusTarget = number | 'first' | 'last';
+
+export interface MenubarItemRowProps {
+  item: MenubarItem;
+  onSelect: (item: MenubarItem) => void;
 }

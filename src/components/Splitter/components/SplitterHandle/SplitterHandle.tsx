@@ -1,31 +1,37 @@
 import type { FC, KeyboardEvent } from 'react';
+import {
+  KEY_ARROW_DOWN,
+  KEY_ARROW_LEFT,
+  KEY_ARROW_RIGHT,
+  KEY_ARROW_UP,
+  KEY_END,
+  KEY_HOME,
+  ONE,
+} from '@const';
 import { cn } from '@utils';
 import type { SplitterHandleProps } from '../../Splitter.types';
-import { SPLITTER_KEY_STEP, SPLITTER_KEY_STEP_LARGE, SPLITTER_ROOT_CLASS } from '../../Splitter.const';
+import { SPLITTER_KEY_STEP_LARGE } from '../../Splitter.const';
 import { Box } from '../../../Box';
-
-const KEY_HOME = 'Home';
-const KEY_END = 'End';
 
 export const SplitterHandle: FC<SplitterHandleProps> = (props) => {
   const { testId, orientation, label, value, min, max, onPointerDown, onNudge, onSnap } = props;
   const isHorizontal = orientation === 'horizontal';
-  const forward = isHorizontal ? 'ArrowRight' : 'ArrowDown';
-  const backward = isHorizontal ? 'ArrowLeft' : 'ArrowUp';
+  const forwardKey = isHorizontal ? KEY_ARROW_RIGHT : KEY_ARROW_DOWN;
+  const backwardKey = isHorizontal ? KEY_ARROW_LEFT : KEY_ARROW_UP;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step = event.shiftKey ? SPLITTER_KEY_STEP_LARGE : SPLITTER_KEY_STEP;
-    if (event.key === forward) {
-      onNudge(step);
-    } else if (event.key === backward) {
-      onNudge(-step);
-    } else if (event.key === KEY_HOME) {
-      onSnap('min');
-    } else if (event.key === KEY_END) {
-      onSnap('max');
-    } else {
+    const step = event.shiftKey ? SPLITTER_KEY_STEP_LARGE : ONE;
+    const actions: Record<string, () => void> = {
+      [forwardKey]: () => onNudge(step),
+      [backwardKey]: () => onNudge(-step),
+      [KEY_HOME]: () => onSnap('min'),
+      [KEY_END]: () => onSnap('max'),
+    };
+    const action = actions[event.key];
+    if (!action) {
       return;
     }
+    action();
     event.preventDefault();
   };
 
@@ -41,10 +47,7 @@ export const SplitterHandle: FC<SplitterHandleProps> = (props) => {
       data-testid={testId}
       onPointerDown={onPointerDown}
       onKeyDown={handleKeyDown}
-      className={cn(
-        `${SPLITTER_ROOT_CLASS}__handle`,
-        `${SPLITTER_ROOT_CLASS}__handle--${orientation}`
-      )}
+      className={cn('Bear-Splitter__handle', `Bear-Splitter__handle--${orientation}`)}
     />
   );
 };

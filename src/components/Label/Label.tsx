@@ -6,8 +6,6 @@ import {
   COMPONENT_NAME_LABEL,
   LABEL_DEFAULT_TRANSLATIONS,
   LABEL_REQUIRED_SYMBOL,
-  LABEL_ROOT_CLASS,
-  LABEL_SIZE_CLASSES,
 } from './Label.const';
 
 export const Label = forwardRef<HTMLLabelElement, LabelProps>((props, ref) => {
@@ -35,9 +33,9 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>((props, ref) => {
       data-testid={testId}
       data-disabled={disabled || undefined}
       className={cn(
-        LABEL_ROOT_CLASS,
-                LABEL_SIZE_CLASSES[size],
-        disabled && `${LABEL_ROOT_CLASS}--disabled`,
+        'Bear-Label',
+        `Bear-Label--${size}`,
+        disabled && 'Bear-Label--disabled',
         className
       )}
     >
@@ -45,13 +43,13 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>((props, ref) => {
       {required && (
         <Box
           as="span"
-          className={`${LABEL_ROOT_CLASS}__required`}
+          className="Bear-Label__required"
           aria-hidden="true"
         >
           {requiredIndicator ?? LABEL_REQUIRED_SYMBOL}
         </Box>
       )}
-      {required && <Box as="span" className="bear-sr-only">{requiredLabel}</Box>}
+      {required && <Box as="span" className="Bear-Label__sr">{requiredLabel}</Box>}
     </label>
   );
 });

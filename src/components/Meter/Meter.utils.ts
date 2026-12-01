@@ -1,30 +1,28 @@
 import { clamp } from '@utils';
+import { TWO, ZERO } from '@const';
 import { METER_PERCENT_FACTOR } from './Meter.const';
-import type { MeterStatus } from './Meter.types';
+import type { MeterRange, MeterStatus, MeterStatusInput } from './Meter.types';
 
 export const getMeterPercent = (value: number, min: number, max: number): number => {
   if (max <= min) {
-    return 0;
+    return ZERO;
   }
-  return clamp(((value - min) / (max - min)) * METER_PERCENT_FACTOR, 0, METER_PERCENT_FACTOR);
+  return clamp(((value - min) / (max - min)) * METER_PERCENT_FACTOR, ZERO, METER_PERCENT_FACTOR);
 };
 
-interface MeterStatusInput {
-  value: number;
-  min: number;
-  max: number;
-  low?: number;
-  high?: number;
-  optimum?: number;
-}
+const getRange = (value: number, lowEdge: number, highEdge: number): MeterRange => {
+  if (value < lowEdge) {
+    return 'low';
+  }
+  return value > highEdge ? 'high' : 'mid';
+};
 
 /** Follows the HTML meter element: the optimum value picks which range is good. */
 export const getMeterStatus = ({ value, min, max, low, high, optimum }: MeterStatusInput): MeterStatus => {
   const lowEdge = low ?? min;
   const highEdge = high ?? max;
-  const best = optimum ?? (min + max) / 2;
-  const region = value < lowEdge ? 'low' : value > highEdge ? 'high' : 'mid';
-  const bestRegion = best < lowEdge ? 'low' : best > highEdge ? 'high' : 'mid';
+  const region = getRange(value, lowEdge, highEdge);
+  const bestRegion = getRange(optimum ?? (min + max) / TWO, lowEdge, highEdge);
   if (region === bestRegion) {
     return 'optimum';
   }

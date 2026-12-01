@@ -6,6 +6,30 @@
   font-weight: 500;
 }
 
+.Bear-Label--sm {
+  font-size: 0.75rem;
+}
+
+.Bear-Label--md {
+  font-size: 0.875rem;
+}
+
+.Bear-Label--lg {
+  font-size: 1rem;
+}
+
+.Bear-Label__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .Bear-Label--disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -52,6 +76,7 @@
 }
 
 .Bear-Meter__bar {
+  width: var(--bear-meter-percent, 0%);
   height: 100%;
   border-radius: 9999px;
   transition: width 0.3s ease;
@@ -173,6 +198,11 @@
 .Bear-TreemapChart__cell,
 .Bear-Chart__treemap-cell {
   position: absolute;
+  top: var(--bear-treemap-y);
+  left: var(--bear-treemap-x);
+  width: calc(var(--bear-treemap-width) - 0.4%);
+  height: calc(var(--bear-treemap-height) - 0.4%);
+  background: var(--bear-treemap-color);
   overflow: hidden;
   padding: 0.25rem 0.375rem;
   border-radius: 0.25rem;
@@ -194,4 +224,27 @@
 
 .Bear-Chart__treemap-value {
   opacity: 0.85;
+}
+
+.Bear-Table__cell--sm { padding: 0.375rem 0.75rem; font-size: 0.75rem; }
+.Bear-Table__cell--md { padding: 0.625rem 1rem; font-size: 0.875rem; }
+.Bear-Table__cell--lg { padding: 0.875rem 1.25rem; font-size: 1rem; }
+.Bear-Table__cell--left { text-align: left; }
+.Bear-Table__cell--center { text-align: center; }
+.Bear-Table__cell--right { text-align: right; }
+
+.Bear-Chart--treemap,
+.Bear-Chart--scatter {
+  position: relative;
+  width: 100%;
+  height: var(--bear-chart-height);
+}
+
+.Bear-Chart__scatter-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.Bear-Chart__scatter-point--clickable {
+  cursor: pointer;
 }

@@ -4,8 +4,6 @@ import type { TableProps } from './Table.types';
 import {
   COMPONENT_NAME_TABLE,
   TABLE_DEFAULT_SIZE,
-  TABLE_ROOT_CLASS,
-  TABLE_VARIANT_CLASSES,
 } from './Table.const';
 import { TableContext } from './Table.context';
 
@@ -33,14 +31,14 @@ export const Table = forwardRef<HTMLTableElement, TableProps>((props, ref) => {
         id={resolveBearId(id, generatedId)}
         data-testid={testId}
         className={cn(
-          TABLE_ROOT_CLASS,
-          TABLE_VARIANT_CLASSES[variant],
-          hoverable && `${TABLE_ROOT_CLASS}--hoverable`,
-          stickyHeader && `${TABLE_ROOT_CLASS}--sticky`,
+          'Bear-Table',
+          variant !== 'default' && `Bear-Table--${variant}`,
+          hoverable && 'Bear-Table--hoverable',
+          stickyHeader && 'Bear-Table--sticky',
           className
         )}
       >
-        {caption && <caption className={`${TABLE_ROOT_CLASS}__caption`}>{caption}</caption>}
+        {caption && <caption className="Bear-Table__caption">{caption}</caption>}
         {children}
       </table>
     </TableContext.Provider>

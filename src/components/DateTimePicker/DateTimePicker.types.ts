@@ -23,3 +23,13 @@ export interface DateTimePickerProps {
   /** Extra props forwarded to the time field. */
   timeProps?: Partial<TimePickerProps>;
 }
+
+export interface TimeParts {
+  hours: number;
+  minutes: number;
+}
+
+export interface DateTimePickerMessageProps {
+  error?: string;
+  helperText?: string;
+}

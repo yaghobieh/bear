@@ -1,14 +1,14 @@
 import { forwardRef, useState } from 'react';
+import { MONTHS_IN_YEAR, NEGATIVE_ONE, ONE, ZERO } from '@const';
 import { cn, resolveBearId, useBearId } from '@utils';
 import type { MonthPickerProps } from './MonthPicker.types';
 import {
   COMPONENT_NAME_MONTH_PICKER,
   MONTH_PICKER_DEFAULT_LOCALE,
   MONTH_PICKER_DEFAULT_TRANSLATIONS,
-  MONTH_PICKER_MONTHS,
-  MONTH_PICKER_ROOT_CLASS,
 } from './MonthPicker.const';
 import { Box } from '../Box';
+import { Typography } from '../Typography';
 
 export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>((props, ref) => {
   const {
@@ -28,13 +28,13 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>((props, 
   const labels = { ...MONTH_PICKER_DEFAULT_TRANSLATIONS, ...translations };
   const [year, setYear] = useState(() => (value ?? new Date()).getFullYear());
 
-  const monthNames = Array.from({ length: MONTH_PICKER_MONTHS }, (_, month) =>
-    new Intl.DateTimeFormat(locale, { month: 'short' }).format(new Date(2000, month, 1))
+  const monthNames = Array.from({ length: MONTHS_IN_YEAR }, (_, month) =>
+    new Intl.DateTimeFormat(locale, { month: 'short' }).format(new Date(2000, month, ONE))
   );
 
   const isOutOfRange = (month: number): boolean => {
-    const start = new Date(year, month, 1);
-    const end = new Date(year, month + 1, 0);
+    const start = new Date(year, month, ONE);
+    const end = new Date(year, month + ONE, ZERO);
     return Boolean((minDate && end < minDate) || (maxDate && start > maxDate));
   };
 
@@ -43,24 +43,20 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>((props, 
       ref={ref}
       id={resolveBearId(id, generatedId)}
       data-testid={testId}
-      className={cn(
-        MONTH_PICKER_ROOT_CLASS,
-        disabled && `${MONTH_PICKER_ROOT_CLASS}--disabled`,
-        className
-      )}
+      className={cn('Bear-MonthPicker', disabled && 'Bear-MonthPicker--disabled', className)}
     >
-      <Box className={`${MONTH_PICKER_ROOT_CLASS}__header`}>
-        <button type="button" aria-label={labels.previousYear} className={`${MONTH_PICKER_ROOT_CLASS}__nav`} onClick={() => setYear(year - 1)}>
+      <Box className="Bear-MonthPicker__header">
+        <button type="button" aria-label={labels.previousYear} className="Bear-MonthPicker__nav" onClick={() => setYear(year + NEGATIVE_ONE)}>
           &lsaquo;
         </button>
-        <Box as="span" className={`${MONTH_PICKER_ROOT_CLASS}__title`} aria-live="polite">
+        <Typography component="span" className="Bear-MonthPicker__title" aria-live="polite">
           {year}
-        </Box>
-        <button type="button" aria-label={labels.nextYear} className={`${MONTH_PICKER_ROOT_CLASS}__nav`} onClick={() => setYear(year + 1)}>
+        </Typography>
+        <button type="button" aria-label={labels.nextYear} className="Bear-MonthPicker__nav" onClick={() => setYear(year + ONE)}>
           &rsaquo;
         </button>
       </Box>
-      <Box role="grid" className={`${MONTH_PICKER_ROOT_CLASS}__grid`}>
+      <Box role="grid" className="Bear-MonthPicker__grid">
         {monthNames.map((name, month) => {
           const selected = Boolean(value && value.getFullYear() === year && value.getMonth() === month);
           const blocked = isOutOfRange(month);
@@ -71,11 +67,8 @@ export const MonthPicker = forwardRef<HTMLDivElement, MonthPickerProps>((props, 
               role="gridcell"
               aria-selected={selected}
               disabled={blocked}
-              onClick={() => onChange?.(new Date(year, month, 1))}
-              className={cn(
-                `${MONTH_PICKER_ROOT_CLASS}__month`,
-                selected && `${MONTH_PICKER_ROOT_CLASS}__month--selected`
-              )}
+              onClick={() => onChange?.(new Date(year, month, ONE))}
+              className={cn('Bear-MonthPicker__month', selected && 'Bear-MonthPicker__month--selected')}
             >
               {name}
             </button>

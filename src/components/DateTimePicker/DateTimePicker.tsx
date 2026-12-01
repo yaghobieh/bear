@@ -8,10 +8,11 @@ import {
   DATE_TIME_PICKER_DEFAULT_DATE_PLACEHOLDER,
   DATE_TIME_PICKER_DEFAULT_MINUTE_STEP,
   DATE_TIME_PICKER_DEFAULT_TIME_PLACEHOLDER,
-  DATE_TIME_PICKER_ROOT_CLASS,
 } from './DateTimePicker.const';
 import { combineDateAndTime, formatTime24 } from './DateTimePicker.utils';
+import { DateTimePickerMessage } from './DateTimePickerMessage';
 import { Box } from '../Box';
+import { Typography } from '../Typography';
 
 export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>((props, ref) => {
   const {
@@ -44,10 +45,14 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>((p
       ref={ref}
       id={domId}
       data-testid={testId}
-      className={cn(DATE_TIME_PICKER_ROOT_CLASS, className)}
+      className={cn('Bear-DateTimePicker', className)}
     >
-      {label && <Box as="span" className={`${DATE_TIME_PICKER_ROOT_CLASS}__label`}>{label}</Box>}
-      <Box className={`${DATE_TIME_PICKER_ROOT_CLASS}__fields`}>
+      {label && (
+        <Typography component="span" className="Bear-DateTimePicker__label">
+          {label}
+        </Typography>
+      )}
+      <Box className="Bear-DateTimePicker__fields">
         <DatePicker
           {...dateProps}
           testId={testId ? `${testId}-date` : undefined}
@@ -77,11 +82,7 @@ export const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>((p
           variant={variant}
         />
       </Box>
-      {error ? (
-        <Box as="span" className={`${DATE_TIME_PICKER_ROOT_CLASS}__error`}>{error}</Box>
-      ) : (
-        helperText && <Box as="span" className={`${DATE_TIME_PICKER_ROOT_CLASS}__helper`}>{helperText}</Box>
-      )}
+      <DateTimePickerMessage error={error} helperText={helperText} />
     </Box>
   );
 });

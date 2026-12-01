@@ -1,16 +1,22 @@
 import { forwardRef, useRef, useState, type KeyboardEvent } from 'react';
-import { KEY_ARROW_DOWN, KEY_ENTER, KEY_SPACE } from '@const';
+import {
+  KEY_ARROW_DOWN,
+  KEY_ARROW_LEFT,
+  KEY_ARROW_RIGHT,
+  KEY_END,
+  KEY_ENTER,
+  KEY_HOME,
+  KEY_SPACE,
+  NEGATIVE_ONE,
+  ONE,
+  ZERO,
+} from '@const';
 import { useClickOutside } from '@hooks';
 import { cn, resolveBearId, useBearId } from '@utils';
-import type { MenubarItem, MenubarProps } from './Menubar.types';
+import type { MenubarDirection, MenubarItem, MenubarProps } from './Menubar.types';
 import {
   COMPONENT_NAME_MENUBAR,
   MENUBAR_DEFAULT_LABEL,
-  MENUBAR_KEY_END,
-  MENUBAR_KEY_HOME,
-  MENUBAR_KEY_LEFT,
-  MENUBAR_KEY_RIGHT,
-  MENUBAR_ROOT_CLASS,
 } from './Menubar.const';
 import { MenubarDropdown } from './components/MenubarDropdown';
 import { Box } from '../Box';
@@ -34,9 +40,11 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>((props, ref) => 
 
   useClickOutside(rootRef as React.RefObject<HTMLDivElement>, () => setOpenIndex(null));
 
-  const enabled = menus.map((menu, index) => (menu.disabled ? -1 : index)).filter((index) => index >= 0);
+  const hasOpenMenu = openIndex !== null;
 
-  const moveTo = (from: number, direction: 1 | -1, keepOpen: boolean) => {
+  const enabled = menus.map((menu, index) => (menu.disabled ? NEGATIVE_ONE : index)).filter((index) => index >= ZERO);
+
+  const moveTo = (from: number, direction: MenubarDirection, keepOpen: boolean) => {
     const position = enabled.indexOf(from);
     const target = enabled[(position + direction + enabled.length) % enabled.length];
     triggerRefs.current[target]?.focus();
@@ -45,10 +53,10 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>((props, ref) => 
 
   const handleTriggerKeyDown = (index: number) => (event: KeyboardEvent<HTMLButtonElement>) => {
     const actions: Record<string, () => void> = {
-      [MENUBAR_KEY_RIGHT]: () => moveTo(index, 1, openIndex !== null),
-      [MENUBAR_KEY_LEFT]: () => moveTo(index, -1, openIndex !== null),
-      [MENUBAR_KEY_HOME]: () => triggerRefs.current[enabled[0]]?.focus(),
-      [MENUBAR_KEY_END]: () => triggerRefs.current[enabled[enabled.length - 1]]?.focus(),
+      [KEY_ARROW_RIGHT]: () => moveTo(index, ONE, hasOpenMenu),
+      [KEY_ARROW_LEFT]: () => moveTo(index, NEGATIVE_ONE, hasOpenMenu),
+      [KEY_HOME]: () => triggerRefs.current[enabled[ZERO]]?.focus(),
+      [KEY_END]: () => triggerRefs.current[enabled[enabled.length + NEGATIVE_ONE]]?.focus(),
       [KEY_ARROW_DOWN]: () => setOpenIndex(index),
       [KEY_ENTER]: () => setOpenIndex(index),
       [KEY_SPACE]: () => setOpenIndex(index),
@@ -81,16 +89,13 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>((props, ref) => 
       role="menubar"
       aria-label={ariaLabel}
       data-testid={testId}
-      className={cn(
-        MENUBAR_ROOT_CLASS,
-        className
-      )}
+      className={cn('Bear-Menubar', className)}
     >
       {menus.map((menu, index) => {
         const isOpen = openIndex === index;
         const triggerId = `${domId}-${menu.id}-trigger`;
         return (
-          <Box key={menu.id} className={`${MENUBAR_ROOT_CLASS}__menu`}>
+          <Box key={menu.id} className="Bear-Menubar__menu">
             <button
               ref={(node) => {
                 triggerRefs.current[index] = node;
@@ -103,12 +108,9 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>((props, ref) => 
               aria-controls={isOpen ? `${domId}-${menu.id}-menu` : undefined}
               disabled={menu.disabled}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              onMouseEnter={() => openIndex !== null && !menu.disabled && setOpenIndex(index)}
+              onMouseEnter={() => hasOpenMenu && !menu.disabled && setOpenIndex(index)}
               onKeyDown={handleTriggerKeyDown(index)}
-              className={cn(
-                `${MENUBAR_ROOT_CLASS}__trigger`,
-                isOpen && `${MENUBAR_ROOT_CLASS}__trigger--open`
-              )}
+              className={cn('Bear-Menubar__trigger', isOpen && 'Bear-Menubar__trigger--open')}
             >
               {menu.label}
             </button>

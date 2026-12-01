@@ -1,57 +1,54 @@
-import type { TreemapNode } from './Chart.types';
+import { ONE, TWO, ZERO } from '@const';
+import type { TreemapArea, TreemapItem, TreemapNode, TreemapRect } from './Chart.types';
 
-export interface TreemapRect {
-  node: TreemapNode;
-  index: number;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
+const sumValues = (items: TreemapItem[]): number => items.reduce((sum, item) => sum + item.node.value, ZERO);
+
+/** Index at which the sorted list splits so the first group holds about half the total value. */
+const findSplitIndex = (items: TreemapItem[], total: number): number => {
+  let accumulated = ZERO;
+  let splitIndex = ONE;
+  for (let index = ZERO; index < items.length - ONE; index += ONE) {
+    accumulated += items[index].node.value;
+    splitIndex = index + ONE;
+    if (accumulated >= total / TWO) {
+      break;
+    }
+  }
+  return splitIndex;
+};
 
 /** Slice-and-dice layout that alternates split direction; values are sorted descending. */
-export const layoutTreemap = (
-  data: TreemapNode[],
-  width: number,
-  height: number
-): TreemapRect[] => {
+export const layoutTreemap = (data: TreemapNode[], width: number, height: number): TreemapRect[] => {
   const items = data
     .map((node, index) => ({ node, index }))
-    .filter((item) => item.node.value > 0)
-    .sort((a, b) => b.node.value - a.node.value);
+    .filter((item) => item.node.value > ZERO)
+    .sort((first, second) => second.node.value - first.node.value);
   const result: TreemapRect[] = [];
 
-  const place = (list: typeof items, x: number, y: number, w: number, h: number) => {
-    if (list.length === 0) {
+  const place = (list: TreemapItem[], area: TreemapArea) => {
+    if (list.length === ZERO) {
       return;
     }
-    if (list.length === 1) {
-      result.push({ ...list[0], x, y, width: w, height: h });
+    if (list.length === ONE) {
+      result.push({ ...list[ZERO], ...area });
       return;
     }
-    const total = list.reduce((sum, item) => sum + item.node.value, 0);
-    let acc = 0;
-    let split = 1;
-    for (let i = 0; i < list.length - 1; i += 1) {
-      acc += list[i].node.value;
-      split = i + 1;
-      if (acc >= total / 2) {
-        break;
-      }
+    const total = sumValues(list);
+    const splitIndex = findSplitIndex(list, total);
+    const head = list.slice(ZERO, splitIndex);
+    const tail = list.slice(splitIndex);
+    const ratio = sumValues(head) / total;
+    if (area.width >= area.height) {
+      const headWidth = area.width * ratio;
+      place(head, { ...area, width: headWidth });
+      place(tail, { ...area, x: area.x + headWidth, width: area.width - headWidth });
+      return;
     }
-    const first = list.slice(0, split);
-    const rest = list.slice(split);
-    const firstTotal = first.reduce((sum, item) => sum + item.node.value, 0);
-    const ratio = firstTotal / total;
-    if (w >= h) {
-      place(first, x, y, w * ratio, h);
-      place(rest, x + w * ratio, y, w * (1 - ratio), h);
-    } else {
-      place(first, x, y, w, h * ratio);
-      place(rest, x, y + h * ratio, w, h * (1 - ratio));
-    }
+    const headHeight = area.height * ratio;
+    place(head, { ...area, height: headHeight });
+    place(tail, { ...area, y: area.y + headHeight, height: area.height - headHeight });
   };
 
-  place(items, 0, 0, width, height);
+  place(items, { x: ZERO, y: ZERO, width, height });
   return result;
 };

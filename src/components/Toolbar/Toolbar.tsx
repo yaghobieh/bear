@@ -1,20 +1,19 @@
 import { forwardRef, type KeyboardEvent } from 'react';
-import { KEY_ARROW_DOWN, KEY_ARROW_UP } from '@const';
+import {
+  KEY_ARROW_DOWN,
+  KEY_ARROW_LEFT,
+  KEY_ARROW_RIGHT,
+  KEY_ARROW_UP,
+  KEY_END,
+  KEY_HOME,
+  NEGATIVE_ONE,
+  ONE,
+  ZERO,
+} from '@const';
 import { cn, resolveBearId, useBearId } from '@utils';
 import type { ToolbarProps } from './Toolbar.types';
-import {
-  COMPONENT_NAME_TOOLBAR,
-  TOOLBAR_ITEM_SELECTOR,
-  TOOLBAR_ORIENTATION_CLASSES,
-  TOOLBAR_ROOT_CLASS,
-  TOOLBAR_VARIANT_CLASSES,
-} from './Toolbar.const';
+import { COMPONENT_NAME_TOOLBAR, TOOLBAR_ITEM_SELECTOR } from './Toolbar.const';
 import { Box } from '../Box';
-
-const KEY_ARROW_LEFT = 'ArrowLeft';
-const KEY_ARROW_RIGHT = 'ArrowRight';
-const KEY_HOME = 'Home';
-const KEY_END = 'End';
 
 export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>((props, ref) => {
   const {
@@ -37,16 +36,16 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>((props, ref) => 
     onKeyDown?.(event);
     const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(TOOLBAR_ITEM_SELECTOR));
     const current = items.indexOf(document.activeElement as HTMLElement);
-    if (current === -1 || items.length === 0) {
+    if (current === NEGATIVE_ONE || items.length === ZERO) {
       return;
     }
-    const target: Record<string, number> = {
-      [nextKey]: (current + 1) % items.length,
-      [prevKey]: (current - 1 + items.length) % items.length,
-      [KEY_HOME]: 0,
-      [KEY_END]: items.length - 1,
+    const targets: Record<string, number> = {
+      [nextKey]: (current + ONE) % items.length,
+      [prevKey]: (current + NEGATIVE_ONE + items.length) % items.length,
+      [KEY_HOME]: ZERO,
+      [KEY_END]: items.length + NEGATIVE_ONE,
     };
-    const index = target[event.key];
+    const index = targets[event.key];
     if (index === undefined) {
       return;
     }
@@ -63,13 +62,7 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>((props, ref) => 
       aria-orientation={orientation}
       data-testid={testId}
       onKeyDown={handleKeyDown}
-      className={cn(
-        TOOLBAR_ROOT_CLASS,
-        `${TOOLBAR_ROOT_CLASS}--${orientation}`,
-        TOOLBAR_ORIENTATION_CLASSES[orientation],
-        TOOLBAR_VARIANT_CLASSES[variant],
-        className
-      )}
+      className={cn('Bear-Toolbar', `Bear-Toolbar--${orientation}`, variant !== 'default' && `Bear-Toolbar--${variant}`, className)}
     >
       {children}
     </Box>

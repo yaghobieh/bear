@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+import { ONE, TWO, ZERO } from '@const';
 import { cn, resolveBearId, useBearId } from '@utils';
 import { Box } from '../Box';
 import type { ScatterChartProps } from './Chart.types';
@@ -5,8 +7,8 @@ import { CHART, SCATTER } from './Chart.const';
 import { getChartColor } from './Chart.utils';
 
 const scale = (value: number, min: number, max: number): number => {
-  const span = max - min || 1;
-  const inner = SCATTER.VIEWBOX - SCATTER.PADDING * 2;
+  const span = max - min || ONE;
+  const inner = SCATTER.VIEWBOX - SCATTER.PADDING * TWO;
   return SCATTER.PADDING + ((value - min) / span) * inner;
 };
 
@@ -21,6 +23,7 @@ export const ScatterChart = (props: ScatterChartProps) => {
     className,
     id,
     testId,
+    style,
     ...rest
   } = props;
 
@@ -29,42 +32,43 @@ export const ScatterChart = (props: ScatterChartProps) => {
   const all = series.flatMap((item) => item.points);
   const xs = all.map((point) => point.x);
   const ys = all.map((point) => point.y);
-  const minX = Math.min(...xs, 0);
-  const maxX = Math.max(...xs, 1);
-  const minY = Math.min(...ys, 0);
-  const maxY = Math.max(...ys, 1);
-  const maxSize = Math.max(...all.map((point) => point.size ?? 0), 0);
+  const minX = Math.min(...xs, ZERO);
+  const maxX = Math.max(...xs, ONE);
+  const minY = Math.min(...ys, ZERO);
+  const maxY = Math.max(...ys, ONE);
+  const maxSize = Math.max(...all.map((point) => point.size ?? ZERO), ZERO);
+  const rootStyle = { ...style, '--bear-chart-height': `${height}px` } as CSSProperties;
   const left = SCATTER.PADDING;
   const right = SCATTER.VIEWBOX - SCATTER.PADDING;
   const bottom = SCATTER.VIEWBOX - SCATTER.PADDING;
 
   return (
     <Box
+      {...rest}
       id={domId}
       data-testid={testId}
-      className={cn('Bear-Chart Bear-Chart--scatter bear-w-full', className)}
-      style={{ height }}
-      {...rest}
+      style={rootStyle}
+      className={cn('Bear-Chart', 'Bear-Chart--scatter', className)}
     >
       <svg
-        viewBox={`0 0 ${SCATTER.VIEWBOX} ${SCATTER.VIEWBOX}`}
+        viewBox={`${ZERO} ${ZERO} ${SCATTER.VIEWBOX} ${SCATTER.VIEWBOX}`}
         preserveAspectRatio="none"
         role="img"
         aria-label={ariaLabel}
-        className="bear-w-full bear-h-full"
+        className="Bear-Chart__scatter-svg"
       >
         {showGrid &&
-          Array.from({ length: SCATTER.GRID_LINES + 1 }, (_, i) => {
-            const position = SCATTER.PADDING + (i / SCATTER.GRID_LINES) * (SCATTER.VIEWBOX - SCATTER.PADDING * 2);
+          Array.from({ length: SCATTER.GRID_LINES + ONE }, (_, lineIndex) => {
+            const position = SCATTER.PADDING + (lineIndex / SCATTER.GRID_LINES) * (SCATTER.VIEWBOX - SCATTER.PADDING * TWO);
             return (
-              <g key={i} stroke="var(--bear-border-default)" strokeWidth={0.2}>
+              <g key={lineIndex} stroke="var(--bear-border-default)" strokeWidth={SCATTER.GRID_STROKE}>
                 <line x1={left} x2={right} y1={position} y2={position} />
                 <line y1={left} y2={bottom} x1={position} x2={position} />
               </g>
             );
           })}
         {showAxes && (
-          <g stroke="var(--bear-text-muted)" strokeWidth={0.4}>
+          <g stroke="var(--bear-text-muted)" strokeWidth={SCATTER.AXIS_STROKE}>
             <line x1={left} x2={right} y1={bottom} y2={bottom} />
             <line x1={left} x2={left} y1={left} y2={bottom} />
           </g>
@@ -72,7 +76,7 @@ export const ScatterChart = (props: ScatterChartProps) => {
         {series.map((item, seriesIndex) =>
           item.points.map((point, pointIndex) => {
             const radius =
-              maxSize > 0 && point.size
+              maxSize > ZERO && point.size
                 ? SCATTER.BASE_RADIUS + (point.size / maxSize) * (SCATTER.MAX_BUBBLE_RADIUS - SCATTER.BASE_RADIUS)
                 : SCATTER.BASE_RADIUS;
             return (
@@ -82,8 +86,8 @@ export const ScatterChart = (props: ScatterChartProps) => {
                 cy={SCATTER.VIEWBOX - scale(point.y, minY, maxY)}
                 r={radius}
                 fill={getChartColor(seriesIndex, point.color || item.color)}
-                fillOpacity={0.75}
-                className={onPointClick ? 'bear-cursor-pointer' : undefined}
+                fillOpacity={SCATTER.POINT_OPACITY}
+                className={onPointClick ? 'Bear-Chart__scatter-point--clickable' : undefined}
                 onClick={onPointClick ? () => onPointClick(point, item.id) : undefined}
               >
                 <title>{point.label ?? `${item.label}: ${point.x}, ${point.y}`}</title>

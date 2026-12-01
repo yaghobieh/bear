@@ -1,7 +1,6 @@
 import { forwardRef } from 'react';
 import { cn } from '@utils';
 import type { TableCellProps } from './Table.types';
-import { TABLE_ALIGN_CLASSES, TABLE_ROOT_CLASS, TABLE_SIZE_CELL_CLASSES } from './Table.const';
 import { useTableContext } from './Table.context';
 
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>((props, ref) => {
@@ -16,9 +15,9 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>((props
       data-testid={testId}
       scope={header ? scope ?? 'col' : undefined}
       className={cn(
-        header ? `${TABLE_ROOT_CLASS}__header-cell` : `${TABLE_ROOT_CLASS}__cell`,
-        TABLE_SIZE_CELL_CLASSES[size],
-        TABLE_ALIGN_CLASSES[align],
+        header ? 'Bear-Table__header-cell' : 'Bear-Table__cell',
+        `Bear-Table__cell--${size}`,
+        `Bear-Table__cell--${align}`,
         className
       )}
     >

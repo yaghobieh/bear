@@ -1,10 +1,5 @@
-interface CountVisibleInput {
-  itemWidths: number[];
-  overflowWidth: number;
-  containerWidth: number;
-  gap: number;
-  minVisible: number;
-}
+import { ONE, ZERO } from '@const';
+import type { CountVisibleInput } from './OverflowList.types';
 
 /** How many items fit in the row, leaving room for the overflow trigger when some are hidden. */
 export const countVisibleItems = ({
@@ -16,21 +11,20 @@ export const countVisibleItems = ({
 }: CountVisibleInput): number => {
   const total = itemWidths.length;
   const fitWithin = (limit: number): number => {
-    let used = 0;
-    let count = 0;
+    let used = ZERO;
+    let count = ZERO;
     for (const width of itemWidths) {
-      const next = used + (count > 0 ? gap : 0) + width;
+      const next = used + (count > ZERO ? gap : ZERO) + width;
       if (next > limit) {
         break;
       }
       used = next;
-      count += 1;
+      count += ONE;
     }
     return count;
   };
 
-  const allFit = fitWithin(containerWidth);
-  if (allFit >= total) {
+  if (fitWithin(containerWidth) >= total) {
     return total;
   }
   const withTrigger = fitWithin(containerWidth - overflowWidth - gap);

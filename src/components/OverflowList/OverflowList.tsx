@@ -1,11 +1,10 @@
-import { useLayoutEffect, useRef, useState, type ReactElement } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactElement } from 'react';
+import { NEGATIVE_ONE, ZERO } from '@const';
 import { cn, resolveBearId, useBearId } from '@utils';
 import type { OverflowListProps } from './OverflowList.types';
 import {
   COMPONENT_NAME_OVERFLOW_LIST,
   OVERFLOW_LIST_DEFAULT_GAP,
-  OVERFLOW_LIST_DEFAULT_MIN_VISIBLE,
-  OVERFLOW_LIST_ROOT_CLASS,
 } from './OverflowList.const';
 import { countVisibleItems } from './OverflowList.utils';
 import { Box } from '../Box';
@@ -17,7 +16,7 @@ export const OverflowList = <T,>(props: OverflowListProps<T>): ReactElement => {
     items,
     renderItem,
     renderOverflow,
-    minVisible = OVERFLOW_LIST_DEFAULT_MIN_VISIBLE,
+    minVisible = ZERO,
     gap = OVERFLOW_LIST_DEFAULT_GAP,
     className,
     ...rest
@@ -36,12 +35,12 @@ export const OverflowList = <T,>(props: OverflowListProps<T>): ReactElement => {
     }
     const recompute = () => {
       const nodes = Array.from(measure.children) as HTMLElement[];
-      const overflowNode = nodes[nodes.length - 1];
-      const itemWidths = nodes.slice(0, -1).map((node) => node.offsetWidth);
+      const overflowNode = nodes[nodes.length + NEGATIVE_ONE];
+      const itemWidths = nodes.slice(ZERO, NEGATIVE_ONE).map((node) => node.offsetWidth);
       setVisibleCount(
         countVisibleItems({
           itemWidths,
-          overflowWidth: overflowNode ? overflowNode.offsetWidth : 0,
+          overflowWidth: overflowNode ? overflowNode.offsetWidth : ZERO,
           containerWidth: row.clientWidth,
           gap,
           minVisible,
@@ -56,37 +55,29 @@ export const OverflowList = <T,>(props: OverflowListProps<T>): ReactElement => {
 
   const hidden = items.slice(visibleCount);
 
+  const gapStyle = { '--bear-overflow-gap': `${gap}px` } as CSSProperties;
+
   return (
     <Box
       {...rest}
       id={resolveBearId(id, generatedId)}
       data-testid={testId}
-      className={cn(OVERFLOW_LIST_ROOT_CLASS, 'bear-relative bear-w-full', className)}
+      style={gapStyle}
+      className={cn('Bear-OverflowList', className)}
     >
-      <Box
-        ref={rowRef}
-        className={`${OVERFLOW_LIST_ROOT_CLASS}__row bear-flex bear-items-center bear-overflow-hidden bear-whitespace-nowrap`}
-        style={{ gap }}
-      >
-        {items.slice(0, visibleCount).map((item, index) => (
-          <Box key={index} className={`${OVERFLOW_LIST_ROOT_CLASS}__item bear-shrink-0`}>
+      <Box ref={rowRef} className="Bear-OverflowList__row">
+        {items.slice(ZERO, visibleCount).map((item, index) => (
+          <Box key={index} className="Bear-OverflowList__item">
             {renderItem(item, index)}
           </Box>
         ))}
-        {hidden.length > 0 && (
-          <Box className={`${OVERFLOW_LIST_ROOT_CLASS}__overflow bear-shrink-0`}>{renderOverflow(hidden)}</Box>
-        )}
+        {hidden.length > ZERO && <Box className="Bear-OverflowList__overflow">{renderOverflow(hidden)}</Box>}
       </Box>
-      <Box
-        ref={measureRef}
-        aria-hidden="true"
-        className="bear-absolute bear-left-0 bear-top-0 bear-flex bear-invisible bear-pointer-events-none bear-h-0 bear-overflow-hidden bear-whitespace-nowrap"
-        style={{ gap }}
-      >
+      <Box ref={measureRef} aria-hidden="true" className="Bear-OverflowList__measure">
         {items.map((item, index) => (
-          <Box key={index} className="bear-shrink-0">{renderItem(item, index)}</Box>
+          <Box key={index} className="Bear-OverflowList__item">{renderItem(item, index)}</Box>
         ))}
-        <Box className="bear-shrink-0">{renderOverflow(items)}</Box>
+        <Box className="Bear-OverflowList__overflow">{renderOverflow(items)}</Box>
       </Box>
     </Box>
   );

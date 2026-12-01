@@ -12,3 +12,11 @@ export interface OverflowListProps<T> extends Omit<HTMLAttributes<HTMLDivElement
   /** Gap between items in px. Must match the CSS gap. */
   gap?: number;
 }
+
+export interface CountVisibleInput {
+  itemWidths: number[];
+  overflowWidth: number;
+  containerWidth: number;
+  gap: number;
+  minVisible: number;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useState, type FC, type ReactElement } from 'react';
 import type { NoSsrProps } from './NoSsr.types';
 
 /** Renders children only on the client, after hydration. */
@@ -15,5 +15,5 @@ export const NoSsr: FC<NoSsrProps> = (props) => {
     return () => cancelAnimationFrame(frame);
   }, [defer]);
 
-  return <>{mounted ? children : fallback}</>;
+  return (mounted ? children : fallback) as ReactElement;
 };

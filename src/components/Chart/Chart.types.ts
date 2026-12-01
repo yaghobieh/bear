@@ -117,3 +117,30 @@ export interface TreemapChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   ariaLabel?: string;
   onNodeClick?: (node: TreemapNode, index: number) => void;
 }
+
+export interface TreemapRect {
+  node: TreemapNode;
+  index: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface TreemapItem {
+  node: TreemapNode;
+  index: number;
+}
+
+export interface TreemapArea {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface TreemapCellTextProps {
+  node: TreemapNode;
+  visible: boolean;
+  showValue: boolean;
+}

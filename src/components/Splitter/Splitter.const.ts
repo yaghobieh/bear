@@ -1,8 +1,8 @@
+import { ONE_HUNDRED, TEN, ZERO } from '@const';
+
 export const COMPONENT_NAME_SPLITTER = 'Splitter';
-export const SPLITTER_ROOT_CLASS = 'Bear-Splitter';
 export const SPLITTER_DEFAULT_HANDLE_LABEL = 'Resize panels';
-export const SPLITTER_TOTAL_PERCENT = 100;
-export const SPLITTER_KEY_STEP = 1;
-export const SPLITTER_KEY_STEP_LARGE = 10;
-export const SPLITTER_DEFAULT_MIN = 0;
-export const SPLITTER_DEFAULT_MAX = 100;
+export const SPLITTER_TOTAL_PERCENT = ONE_HUNDRED;
+export const SPLITTER_KEY_STEP_LARGE = TEN;
+export const SPLITTER_DEFAULT_MIN = ZERO;
+export const SPLITTER_DEFAULT_MAX = ONE_HUNDRED;

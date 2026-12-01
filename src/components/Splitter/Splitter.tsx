@@ -5,9 +5,11 @@ import {
   isValidElement,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactElement,
 } from 'react';
+import { NEGATIVE_ONE } from '@const';
 import { cn, resolveBearId, useBearId } from '@utils';
 import type { SplitterPanelProps, SplitterProps } from './Splitter.types';
 import {
@@ -15,7 +17,6 @@ import {
   SPLITTER_DEFAULT_HANDLE_LABEL,
   SPLITTER_DEFAULT_MAX,
   SPLITTER_DEFAULT_MIN,
-  SPLITTER_ROOT_CLASS,
   SPLITTER_TOTAL_PERCENT,
 } from './Splitter.const';
 import { getInitialSizes, resizePair } from './Splitter.utils';
@@ -82,7 +83,7 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>((props, ref) =
   const nudge = (index: number) => (delta: number) => commit(resizePair(activeSizes, panels, index, delta), true);
   const snap = (index: number) => (edge: 'min' | 'max') =>
     commit(
-      resizePair(activeSizes, panels, index, edge === 'min' ? -SPLITTER_TOTAL_PERCENT : SPLITTER_TOTAL_PERCENT),
+      resizePair(activeSizes, panels, index, edge === 'min' ? NEGATIVE_ONE * SPLITTER_TOTAL_PERCENT : SPLITTER_TOTAL_PERCENT),
       true
     );
 
@@ -99,22 +100,18 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>((props, ref) =
       }}
       id={resolveBearId(id, generatedId)}
       data-testid={testId}
-      className={cn(
-        SPLITTER_ROOT_CLASS,
-        `${SPLITTER_ROOT_CLASS}--${orientation}`,
-        className
-      )}
+      className={cn('Bear-Splitter', `Bear-Splitter--${orientation}`, className)}
     >
       {elements.map((element, index) => (
         <Fragment key={element.key ?? index}>
           <Box
             data-testid={element.props.testId}
-            className={cn(`${SPLITTER_ROOT_CLASS}__panel`, element.props.className)}
-            style={{ flex: `${activeSizes[index]} 1 0%` }}
+            className={cn('Bear-Splitter__panel', element.props.className)}
+            style={{ '--bear-splitter-size': activeSizes[index] } as CSSProperties}
           >
             {element}
           </Box>
-          {index < elements.length - 1 && (
+          {index < elements.length + NEGATIVE_ONE && (
             <SplitterHandle
               orientation={orientation}
               label={handleLabel}

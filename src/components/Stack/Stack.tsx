@@ -1,16 +1,8 @@
 import { Children, Fragment, forwardRef } from 'react';
+import { ONE } from '@const';
 import { cn, resolveBearId, useBearId } from '@utils';
 import type { StackProps } from './Stack.types';
-import {
-  COMPONENT_NAME_STACK,
-  STACK_ALIGN_CLASSES,
-  STACK_DEFAULT_DIRECTION,
-  STACK_DEFAULT_SPACING,
-  STACK_DIRECTION_CLASSES,
-  STACK_GAP_CLASSES,
-  STACK_JUSTIFY_CLASSES,
-  STACK_ROOT_CLASS,
-} from './Stack.const';
+import { COMPONENT_NAME_STACK, STACK_DEFAULT_DIRECTION, STACK_DEFAULT_SPACING } from './Stack.const';
 import { Box } from '../Box';
 
 export const Stack = forwardRef<HTMLDivElement, StackProps>((props, ref) => {
@@ -31,7 +23,7 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>((props, ref) => {
 
   const generatedId = useBearId(COMPONENT_NAME_STACK);
   const items = Children.toArray(children);
-  const lastIndex = items.length - 1;
+  const lastIndex = items.length - ONE;
 
   return (
     <Box
@@ -40,15 +32,13 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>((props, ref) => {
       id={resolveBearId(id, generatedId)}
       data-testid={testId}
       className={cn(
-        STACK_ROOT_CLASS,
-        `${STACK_ROOT_CLASS}--${direction}`,
-        'bear-flex',
-        STACK_DIRECTION_CLASSES[direction],
-        STACK_GAP_CLASSES[spacing],
-        align && STACK_ALIGN_CLASSES[align],
-        justify && STACK_JUSTIFY_CLASSES[justify],
-        wrap && 'bear-flex-wrap',
-        fullWidth && 'bear-w-full',
+        'Bear-Stack',
+        `Bear-Stack--${direction}`,
+        `Bear-Stack--spacing-${spacing}`,
+        align && `Bear-Stack--align-${align}`,
+        justify && `Bear-Stack--justify-${justify}`,
+        wrap && 'Bear-Stack--wrap',
+        fullWidth && 'Bear-Stack--full',
         className
       )}
     >

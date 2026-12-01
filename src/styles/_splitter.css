@@ -72,3 +72,7 @@
   background: var(--bear-text-inverted);
   opacity: 1;
 }
+
+.Bear-Splitter__panel {
+  flex: var(--bear-splitter-size, 1) 1 0%;
+}

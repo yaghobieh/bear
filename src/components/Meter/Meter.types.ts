@@ -20,3 +20,14 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childr
   formatValue?: (value: number, percent: number) => string;
   size?: MeterSize;
 }
+
+export type MeterRange = 'low' | 'mid' | 'high';
+
+export interface MeterStatusInput {
+  value: number;
+  min: number;
+  max: number;
+  low?: number;
+  high?: number;
+  optimum?: number;
+}

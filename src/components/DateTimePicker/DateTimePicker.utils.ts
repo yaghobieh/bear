@@ -1,15 +1,17 @@
-import { DATE_TIME_PICKER_TIME_PAD } from './DateTimePicker.const';
+import { DATE_PAD_CHAR, DATE_PAD_LENGTH, ONE, TWO } from '@const';
+import { DATE_TIME_PICKER_TIME_PATTERN } from './DateTimePicker.const';
+import type { TimeParts } from './DateTimePicker.types';
 
-const pad = (n: number): string => String(n).padStart(DATE_TIME_PICKER_TIME_PAD, '0');
+const padTimeUnit = (value: number): string => String(value).padStart(DATE_PAD_LENGTH, DATE_PAD_CHAR);
 
-export const formatTime24 = (date: Date): string => `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+export const formatTime24 = (date: Date): string => `${padTimeUnit(date.getHours())}:${padTimeUnit(date.getMinutes())}`;
 
-export const parseTime24 = (time: string): { hours: number; minutes: number } | null => {
-  const match = /^(\d{1,2}):(\d{2})/.exec(time.trim());
+export const parseTime24 = (time: string): TimeParts | null => {
+  const match = DATE_TIME_PICKER_TIME_PATTERN.exec(time.trim());
   if (!match) {
     return null;
   }
-  return { hours: Number(match[1]), minutes: Number(match[2]) };
+  return { hours: Number(match[ONE]), minutes: Number(match[TWO]) };
 };
 
 export const combineDateAndTime = (date: Date, time: string | null): Date => {

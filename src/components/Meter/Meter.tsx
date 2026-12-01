@@ -1,15 +1,8 @@
-import { forwardRef } from 'react';
+import { forwardRef, type CSSProperties } from 'react';
 import { cn, resolveBearId, useBearId } from '@utils';
 import { Box } from '../Box';
 import type { MeterProps } from './Meter.types';
-import {
-  COMPONENT_NAME_METER,
-  METER_DEFAULT_MAX,
-  METER_DEFAULT_MIN,
-  METER_ROOT_CLASS,
-  METER_SIZE_CLASSES,
-  METER_STATUS_CLASSES,
-} from './Meter.const';
+import { COMPONENT_NAME_METER, METER_DEFAULT_MAX, METER_DEFAULT_MIN } from './Meter.const';
 import { getMeterPercent, getMeterStatus } from './Meter.utils';
 
 export const Meter = forwardRef<HTMLDivElement, MeterProps>((props, ref) => {
@@ -42,12 +35,12 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>((props, ref) => {
       ref={ref}
       id={domId}
       data-testid={testId}
-      className={cn(METER_ROOT_CLASS, `${METER_ROOT_CLASS}--${status}`, className)}
+      className={cn('Bear-Meter', `Bear-Meter--${status}`, className)}
     >
       {(label || showValue) && (
-        <Box className={`${METER_ROOT_CLASS}__header`}>
+        <Box className="Bear-Meter__header">
           {label && <Box as="span" id={`${domId}-label`}>{label}</Box>}
-          {showValue && <Box as="span" className={`${METER_ROOT_CLASS}__value`}>{valueText}</Box>}
+          {showValue && <Box as="span" className="Bear-Meter__value">{valueText}</Box>}
         </Box>
       )}
       <Box
@@ -58,13 +51,13 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>((props, ref) => {
         aria-valuetext={valueText}
         aria-labelledby={label ? `${domId}-label` : undefined}
         className={cn(
-          `${METER_ROOT_CLASS}__track`,
-          METER_SIZE_CLASSES[size]
+          'Bear-Meter__track',
+          `Bear-Meter__track--${size}`
         )}
       >
         <Box
-          className={cn(`${METER_ROOT_CLASS}__bar`, METER_STATUS_CLASSES[status])}
-          style={{ width: `${percent}%` }}
+          className="Bear-Meter__bar"
+          style={{ '--bear-meter-percent': `${percent}%` } as CSSProperties}
         />
       </Box>
     </Box>

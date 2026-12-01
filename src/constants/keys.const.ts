@@ -4,3 +4,7 @@ export const KEY_ENTER = 'Enter';
 export const KEY_ESCAPE = 'Escape';
 export const KEY_TAB = 'Tab';
 export const KEY_SPACE = ' ';
+export const KEY_ARROW_LEFT = 'ArrowLeft';
+export const KEY_ARROW_RIGHT = 'ArrowRight';
+export const KEY_HOME = 'Home';
+export const KEY_END = 'End';

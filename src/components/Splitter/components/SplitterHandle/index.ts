@@ -1,0 +1,1 @@
+export { SplitterHandle } from './SplitterHandle';

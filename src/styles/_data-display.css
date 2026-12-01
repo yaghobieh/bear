@@ -1,0 +1,197 @@
+.Bear-Label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--bear-text-primary);
+  font-weight: 500;
+}
+
+.Bear-Label--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.Bear-Label__required {
+  color: var(--bear-danger-500);
+}
+
+.Bear-Meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--bear-text-primary);
+}
+
+.Bear-Meter__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.Bear-Meter__value {
+  color: var(--bear-text-secondary);
+}
+
+.Bear-Meter__track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--bear-bg-tertiary);
+}
+
+.Bear-Meter__track--sm {
+  height: 0.375rem;
+}
+
+.Bear-Meter__track--md {
+  height: 0.625rem;
+}
+
+.Bear-Meter__track--lg {
+  height: 1rem;
+}
+
+.Bear-Meter__bar {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.Bear-Meter--optimum .Bear-Meter__bar {
+  background: var(--bear-success-500);
+}
+
+.Bear-Meter--warning .Bear-Meter__bar {
+  background: var(--bear-warning-500);
+}
+
+.Bear-Meter--danger .Bear-Meter__bar {
+  background: var(--bear-danger-500);
+}
+
+.Bear-Toolbar {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.Bear-Toolbar--horizontal {
+  flex-direction: row;
+  align-items: center;
+}
+
+.Bear-Toolbar--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.Bear-Toolbar--filled {
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--bear-bg-tertiary);
+}
+
+.Bear-Toolbar--outline {
+  padding: 0.25rem;
+  border: 1px solid var(--bear-border-default);
+  border-radius: 0.5rem;
+  background: var(--bear-bg-primary);
+}
+
+.Bear-Toolbar__separator {
+  align-self: stretch;
+  width: 1px;
+  margin: 0 0.25rem;
+  background: var(--bear-border-default);
+}
+
+.Bear-Toolbar--vertical .Bear-Toolbar__separator {
+  width: auto;
+  height: 1px;
+  margin: 0.25rem 0;
+}
+
+.Bear-Table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--bear-text-primary);
+}
+
+.Bear-Table--bordered {
+  border: 1px solid var(--bear-border-default);
+}
+
+.Bear-Table--bordered .Bear-Table__cell,
+.Bear-Table--bordered .Bear-Table__header-cell {
+  border: 1px solid var(--bear-border-default);
+}
+
+.Bear-Table__caption {
+  padding-bottom: 0.5rem;
+  color: var(--bear-text-secondary);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.Bear-Table__head {
+  background: var(--bear-bg-secondary);
+}
+
+.Bear-Table--sticky .Bear-Table__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.Bear-Table__header-cell {
+  font-weight: 600;
+  color: var(--bear-text-secondary);
+}
+
+.Bear-Table__row {
+  border-bottom: 1px solid var(--bear-border-default);
+}
+
+.Bear-Table--striped .Bear-Table__body .Bear-Table__row:nth-child(even) {
+  background: var(--bear-bg-secondary);
+}
+
+.Bear-Table--hoverable .Bear-Table__body .Bear-Table__row:hover {
+  background: var(--bear-bg-tertiary);
+}
+
+.Bear-Table__row--selected,
+.Bear-Table--striped .Bear-Table__body .Bear-Table__row--selected,
+.Bear-Table--hoverable .Bear-Table__body .Bear-Table__row--selected {
+  background: var(--bear-primary-50);
+}
+
+.dark .Bear-Table__row--selected,
+.bear-dark .Bear-Table__row--selected {
+  background: var(--bear-primary-900);
+}
+
+.Bear-TreemapChart__cell,
+.Bear-Chart__treemap-cell {
+  position: absolute;
+  overflow: hidden;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.Bear-Chart__treemap-cell--clickable {
+  cursor: pointer;
+}
+
+.Bear-Chart__treemap-label {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.Bear-Chart__treemap-value {
+  opacity: 0.85;
+}

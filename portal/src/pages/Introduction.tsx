@@ -116,10 +116,10 @@ const Introduction: FC = () => {
 
   return (
     <div className="fade-in overflow-x-hidden relative">
-      <div className="ingot-buzz">
+      <a className="ingot-buzz" href="https://ingotide.com" target="_blank" rel="noopener noreferrer">
         <IngotMark />
         <span className="ingot-buzz__words">{text.homeIngotBye}</span>
-      </div>
+      </a>
       <section className="home-hero">
         <div className="home-hero__copy">
           <Link to="/whats-new" className="home-hero__pill">
@@ -217,7 +217,7 @@ const Introduction: FC = () => {
                   variant="standard"
                   severity="success"
                   icon={<BearIcons.CheckIcon size={18} />}
-                  title="Bear v1.3.7 Loaded"
+                  title="Bear v1.3.8 Loaded"
                 >
                   Zero config needed. Full TypeScript IntelliSense enabled.
                 </Alert>

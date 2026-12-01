@@ -49,9 +49,22 @@ export interface DataTableProps<T> {
   stickyHeader?: boolean;
   /** Max height for scrollable body */
   maxHeight?: string | number;
+  /** Show a checkbox column for row selection */
+  selectable?: boolean;
+  /** Controlled selected row keys */
+  selectedKeys?: Array<string | number>;
+  /** Called with the new list of selected keys */
+  onSelectionChange?: (keys: Array<string | number>) => void;
+  /** Replaceable accessibility labels */
+  translations?: DataTableTranslations;
   /** Custom class name */
   className?: string;
   /** Test ID */
   testId?: string;
+}
+
+export interface DataTableTranslations {
+  selectAll?: string;
+  selectRow?: string;
 }
 

@@ -1,4 +1,4 @@
-import { FC, useContext, Children, cloneElement, isValidElement, ReactElement, useEffect, useMemo, useState } from 'react';
+import { FC, KeyboardEvent, useContext, Children, cloneElement, isValidElement, ReactElement, useEffect, useMemo, useState } from 'react';
 import { cn } from '@utils';
 import { useBearThemeOptional } from '../../context/BearProvider';
 import { resolveMaxVisible } from '../../utils/maxVisible.utils';
@@ -28,7 +28,21 @@ export const TabList: FC<TabListProps> = ({ children, maxVisibleTabs, wrap = fal
     [maxVisibleTabs, vw, theme]
   );
 
-  const { activeTab, setActiveTab, variant } = context;
+  const { activeTab, setActiveTab, variant, orientation } = context;
+  const isVertical = orientation === 'vertical';
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const next = isVertical ? 'ArrowDown' : 'ArrowRight';
+    const prev = isVertical ? 'ArrowUp' : 'ArrowLeft';
+    if (event.key !== next && event.key !== prev && event.key !== 'Home' && event.key !== 'End') return;
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)'));
+    if (tabs.length === 0) return;
+    const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    const target =
+      event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (current + (event.key === next ? 1 : -1) + tabs.length) % tabs.length;
+    event.preventDefault();
+    tabs[target].focus();
+  };
   const tabElements = Children.toArray(children).filter(isTabElement) as ReactElement<TabProps>[];
   const tabMeta = tabElements.map((el) => ({ id: el.props.id, label: el.props.children, disabled: el.props.disabled }));
 
@@ -47,9 +61,10 @@ export const TabList: FC<TabListProps> = ({ children, maxVisibleTabs, wrap = fal
     (!resolvedMax || wrap) && 'bear-flex bear-gap-1',
     wrap ? 'bear-flex-wrap' : 'bear-max-w-full bear-overflow-x-auto',
     !wrap && !resolvedMax && 'bear-gap-1',
-    variant === 'line' && 'bear-border-b',
+    isVertical && 'bear-flex-col bear-flex-shrink-0 bear-items-stretch',
+    variant === 'line' && (isVertical ? 'bear-border-r' : 'bear-border-b'),
     variant === 'pills' && 'bear-p-1 bear-rounded-lg',
-    variant === 'enclosed' && 'bear-border-b',
+    variant === 'enclosed' && (isVertical ? 'bear-border-r' : 'bear-border-b'),
     className
   );
 
@@ -111,7 +126,7 @@ export const TabList: FC<TabListProps> = ({ children, maxVisibleTabs, wrap = fal
 
   if (resolvedMax != null && !wrap) {
     return (
-      <div role="tablist" className={listClasses} style={listStyle}>
+      <div role="tablist" aria-orientation={orientation} onKeyDown={handleKeyDown} className={listClasses} style={listStyle}>
         <div className="bear-flex bear-min-w-0 bear-flex-1 bear-items-center bear-gap-1 bear-overflow-x-auto bear-overflow-y-visible bear-flex-nowrap">
           {tabsRow}
         </div>
@@ -121,7 +136,7 @@ export const TabList: FC<TabListProps> = ({ children, maxVisibleTabs, wrap = fal
   }
 
   return (
-    <div role="tablist" className={listClasses} style={listStyle}>
+    <div role="tablist" aria-orientation={orientation} onKeyDown={handleKeyDown} className={listClasses} style={listStyle}>
       {tabsRow}
       {overflowMenu}
     </div>

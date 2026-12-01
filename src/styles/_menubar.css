@@ -1,0 +1,92 @@
+.Bear-Menubar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--bear-border-default);
+  border-radius: 0.5rem;
+  background: var(--bear-bg-primary);
+}
+
+.Bear-Menubar__menu {
+  position: relative;
+}
+
+.Bear-Menubar__trigger {
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--bear-text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease;
+}
+
+.Bear-Menubar__trigger:hover,
+.Bear-Menubar__trigger--open {
+  background: var(--bear-bg-tertiary);
+}
+
+.Bear-Menubar__trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--bear-primary-400);
+}
+
+.Bear-Menubar__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.Bear-Menubar__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  min-width: 12rem;
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--bear-border-default);
+  border-radius: 0.5rem;
+  background: var(--bear-bg-primary);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+
+.Bear-Menubar__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--bear-text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.Bear-Menubar__item:hover,
+.Bear-Menubar__item:focus {
+  background: var(--bear-bg-tertiary);
+}
+
+.Bear-Menubar__item[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.Bear-Menubar__item[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+.Bear-Menubar__shortcut {
+  color: var(--bear-text-muted);
+  font-size: 0.75rem;
+}
+
+.Bear-Menubar__separator {
+  height: 1px;
+  margin: 0.25rem 0;
+  background: var(--bear-border-default);
+}

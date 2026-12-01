@@ -17,9 +17,10 @@ export interface NavGroup {
   icon?: string;
 }
 
-export const BEAR_VERSION = '1.3.7';
+export const BEAR_VERSION = '1.3.8';
 
 export const VERSION_HIGHLIGHT_BY_VERSION: Record<string, string> = {
+  '1.3.8': 'Stack · Table · Splitter · Menubar · new pickers and charts',
   '1.3.7': 'Overlay fixes · focus traps · chart series · ListBlock',
   '1.3.6': 'Flutter · Bear Grid · icons · $9 Pro',
   '1.3.5': 'Bear X charts, tree, AI, code · bear-map · kanban',
@@ -347,6 +348,27 @@ export const NAVIGATION: NavGroup[] = [
       },
       // Avatar / Identity
       {
+        path: '/components/stack',
+        label: 'New in 1.3.8',
+        children: [
+          { path: '/components/stack', label: 'Stack', badge: 'New' },
+          { path: '/components/label', label: 'Label', badge: 'New' },
+          { path: '/components/meter', label: 'Meter', badge: 'New' },
+          { path: '/components/no-ssr', label: 'NoSsr', badge: 'New' },
+          { path: '/components/click-away-listener', label: 'ClickAwayListener', badge: 'New' },
+          { path: '/components/toolbar', label: 'Toolbar', badge: 'New' },
+          { path: '/components/table', label: 'Table', badge: 'New' },
+          { path: '/components/overflow-list', label: 'OverflowList', badge: 'New' },
+          { path: '/components/splitter', label: 'Splitter', badge: 'New' },
+          { path: '/components/menubar', label: 'Menubar', badge: 'New' },
+          { path: '/components/scatter-chart', label: 'ScatterChart', badge: 'New' },
+          { path: '/components/treemap-chart', label: 'TreemapChart', badge: 'New' },
+          { path: '/components/month-picker', label: 'MonthPicker', badge: 'New' },
+          { path: '/components/week-picker', label: 'WeekPicker', badge: 'New' },
+          { path: '/components/date-time-picker', label: 'DateTimePicker', badge: 'New' },
+        ],
+      },
+      {
         path: '/components/avatar',
         label: 'Avatar & Identity',
         children: [
@@ -625,7 +647,7 @@ export const NAVIGATION: NavGroup[] = [
       { path: '/docs/nextjs', label: 'Next.js' },
       { path: '/typescript', label: 'TypeScript' },
       { path: '/icons', label: 'Icons', badge: 'icons' },
-      { path: '/libraries', label: 'Libraries', badge: '1.3.7' },
+      { path: '/libraries', label: 'Libraries', badge: '1.3.8' },
       { path: '/docs/directory', label: 'Registry Directory' },
       { path: '/docs/registry/github', label: 'GitHub Registry' },
       { path: '/guides/responsive-ui', label: 'Responsive UI' },
@@ -684,7 +706,8 @@ export const NAVIGATION: NavGroup[] = [
 ];
 
 export const VERSIONS = [
-  { value: '1.3.7', label: 'v1.3.7 (current)' },
+  { value: '1.3.8', label: 'v1.3.8 (current)' },
+  { value: '1.3.7', label: 'v1.3.7' },
   { value: '1.3.6', label: 'v1.3.6' },
   { value: '1.3.5', label: 'v1.3.5' },
   { value: '1.3', label: 'v1.3' },

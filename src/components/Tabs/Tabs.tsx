@@ -14,6 +14,7 @@ export const Tabs: FC<TabsProps> = ({
   value,
   defaultTab,
   variant = 'line',
+  orientation = 'horizontal',
   onChange,
   className,
   testId,
@@ -34,8 +35,8 @@ export const Tabs: FC<TabsProps> = ({
   };
 
   return (
-    <TabsContext.Provider value={{ activeTab, setActiveTab, variant, compact }}>
-      <div id={domId} data-testid={testId} className={cn('Bear-Tabs', className)}>
+    <TabsContext.Provider value={{ activeTab, setActiveTab, variant, compact, orientation }}>
+      <div id={domId} data-testid={testId} className={cn('Bear-Tabs', orientation === 'vertical' && 'Bear-Tabs--vertical bear-flex bear-gap-4', className)}>
         {children}
       </div>
     </TabsContext.Provider>
@@ -46,7 +47,8 @@ export const Tab: FC<TabProps> = ({ id, children, disabled = false, icon }) => {
   const context = useContext(TabsContext);
   if (!context) throw new Error('Tab must be used within Tabs');
 
-  const { activeTab, setActiveTab, variant, compact } = context;
+  const { activeTab, setActiveTab, variant, compact, orientation } = context;
+  const isVertical = orientation === 'vertical';
   const isActive = activeTab === id;
   const paddingClasses = compact ? TABS_TAB_PADDING_COMPACT_CLASSES : TABS_TAB_PADDING_CLASSES;
 
@@ -57,7 +59,7 @@ export const Tab: FC<TabProps> = ({ id, children, disabled = false, icon }) => {
 
   const variantClasses = {
     line: cn(
-      'bear-border-b-2 bear--mb-px',
+      isVertical ? 'bear-border-r-2 bear--mr-px bear-justify-start' : 'bear-border-b-2 bear--mb-px',
       isActive
         ? 'bear-border-primary-500 bear-text-primary-600 dark:bear-text-primary-400'
         : 'bear-border-transparent hover:bear-border-[var(--bear-border-default)]'

@@ -1,5 +1,6 @@
 import {cn } from '@utils';
 import type { DataTableColumn, DataTableProps } from './DataTable.types';
+import { DATA_TABLE_DEFAULT_TRANSLATIONS } from './DataTable.const';
 
 /**
  * DataTable - A flexible data table component
@@ -35,9 +36,23 @@ export const DataTable = <T extends Record<string, unknown>>({
   compact = false,
   stickyHeader = false,
   maxHeight,
+  selectable = false,
+  selectedKeys = [],
+  onSelectionChange,
+  translations,
   className,
-      testId,
+  testId,
 }: DataTableProps<T>) => {
+  const labels = { ...DATA_TABLE_DEFAULT_TRANSLATIONS, ...translations };
+  const rowKeys = data.map((row, index) => rowKey(row, index));
+  const allSelected = rowKeys.length > 0 && rowKeys.every((key) => selectedKeys.includes(key));
+  const someSelected = !allSelected && rowKeys.some((key) => selectedKeys.includes(key));
+  const columnCount = columns.length + (selectable ? 1 : 0);
+
+  const toggleAll = () => onSelectionChange?.(allSelected ? [] : rowKeys);
+  const toggleRow = (key: string | number) =>
+    onSelectionChange?.(selectedKeys.includes(key) ? selectedKeys.filter((k) => k !== key) : [...selectedKeys, key]);
+
   const handleSort = (columnKey: string) => {
     const column = columns.find((c) => c.key === columnKey);
     if (column?.sortable && onSort) {
@@ -67,6 +82,19 @@ export const DataTable = <T extends Record<string, unknown>>({
             )}
           >
             <tr>
+              {selectable && (
+                <th className={cn(headerPadding, 'bear-w-10 bear-border-b bear-border-gray-200 dark:bear-border-gray-700')}>
+                  <input
+                    type="checkbox"
+                    aria-label={labels.selectAll}
+                    checked={allSelected}
+                    ref={(node) => {
+                      if (node) node.indeterminate = someSelected;
+                    }}
+                    onChange={toggleAll}
+                  />
+                </th>
+              )}
               {columns.map((column) => (
                 <th
                   key={column.key}
@@ -105,7 +133,7 @@ export const DataTable = <T extends Record<string, unknown>>({
           <tbody className="bear-bg-white dark:bear-bg-gray-900">
             {loading ? (
               <tr>
-                <td colSpan={columns.length} className="bear-py-12 bear-text-center">
+                <td colSpan={columnCount} className="bear-py-12 bear-text-center">
                   <div className="bear-flex bear-justify-center">
                     <svg className="bear-animate-spin bear-w-6 bear-h-6 bear-text-amber-500" viewBox="0 0 24 24" fill="none">
                       <circle className="bear-opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
@@ -116,7 +144,7 @@ export const DataTable = <T extends Record<string, unknown>>({
               </tr>
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="bear-py-12 bear-text-center bear-text-gray-500 dark:bear-text-gray-400">
+                <td colSpan={columnCount} className="bear-py-12 bear-text-center bear-text-gray-500 dark:bear-text-gray-400">
                   {emptyContent}
                 </td>
               </tr>
@@ -129,9 +157,20 @@ export const DataTable = <T extends Record<string, unknown>>({
                     variant === 'striped' && index % 2 === 1 && 'bear-bg-gray-50 dark:bear-bg-gray-800/50',
                     variant === 'bordered' && 'bear-border-b bear-border-gray-200 dark:bear-border-gray-700',
                     (clickable || onRowClick) && 'bear-cursor-pointer hover:bear-bg-amber-50 dark:hover:bear-bg-amber-900/10',
-                    variant !== 'bordered' && 'bear-border-b bear-border-gray-100 dark:bear-border-gray-800'
+                    variant !== 'bordered' && 'bear-border-b bear-border-gray-100 dark:bear-border-gray-800',
+                    selectable && selectedKeys.includes(rowKeys[index]) && 'bear-bg-amber-50 dark:bear-bg-amber-900/10'
                   )}
                 >
+                  {selectable && (
+                    <td className={cellPadding} onClick={(event) => event.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        aria-label={labels.selectRow}
+                        checked={selectedKeys.includes(rowKeys[index])}
+                        onChange={() => toggleRow(rowKeys[index])}
+                      />
+                    </td>
+                  )}
                   {columns.map((column) => (
                     <td
                       key={column.key}

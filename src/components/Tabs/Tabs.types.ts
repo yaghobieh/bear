@@ -3,11 +3,14 @@ import type { MaxVisibleInput } from '../../utils/maxVisible.utils';
 
 export { type MaxVisibleByBreakpoint, type MaxVisibleInput } from '../../utils/maxVisible.utils';
 
+export type TabsOrientation = 'horizontal' | 'vertical';
+
 export interface TabsContextValue {
   activeTab: string;
   setActiveTab: (id: string) => void;
   variant: 'line' | 'pills' | 'enclosed';
   compact: boolean;
+  orientation: TabsOrientation;
 }
 
 export interface TabsProps {
@@ -20,6 +23,8 @@ export interface TabsProps {
   defaultTab: string;
   /** Visual variant */
   variant?: 'line' | 'pills' | 'enclosed';
+  /** Layout direction of the tab list. Vertical places the list beside the panels. */
+  orientation?: TabsOrientation;
   /** Called when tab changes */
   onChange?: (tabId: string) => void;
   /** Custom class name */

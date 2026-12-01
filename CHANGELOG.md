@@ -2,6 +2,32 @@
 
 All notable changes to Bear UI will be documented in this file.
 
+## [1.3.8] - 2026-12-01
+
+### Added
+
+- **Stack** one-dimensional flex layout with spacing and dividers.
+- **Label** form label with required indicator.
+- **Meter** scalar gauge with low, high and optimum ranges.
+- **NoSsr** client-only rendering with a fallback.
+- **ClickAwayListener** outside click and tap detection.
+- **Toolbar and ToolbarSeparator** grouped controls with arrow-key navigation.
+- **Table, TableHead, TableBody, TableRow, TableCell** composable semantic table.
+- **OverflowList** shows the items that fit and renders the rest through a callback.
+- **Splitter and SplitterPanel** resizable panels with pointer and keyboard resizing.
+- **Menubar** desktop-style menu bar with keyboard support.
+- **MonthPicker, WeekPicker, DateTimePicker** month, week, and date-time selection.
+- **ScatterChart, TreemapChart** new SVG chart types.
+
+### Changed
+
+- **Tabs** new orientation prop (horizontal or vertical) and arrow, Home and End key navigation in the tab list.
+- **DataTable** selectable, selectedKeys, onSelectionChange and translations add a checkbox column with select all.
+
+### Migration
+
+No breaking changes. New components are additive exports from `@forgedevstack/bear`.
+
 ## [1.3.7] - 2026-11-05
 
 ### Fixed

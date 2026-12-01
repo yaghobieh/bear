@@ -7,6 +7,7 @@ export type {
   TabProps,
   TabPanelProps,
   TabsContextValue,
+  TabsOrientation,
   MaxVisibleInput,
   MaxVisibleByBreakpoint,
 } from './Tabs.types';

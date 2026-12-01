@@ -343,7 +343,7 @@ export { ActivityItem } from './ActivityItem';
 export type { ActivityItemProps } from './ActivityItem';
 
 // Charts & Data Visualization
-export { Chart, BarChart, LineChart, PieChart, RadarChart, FunnelChart } from './Chart';
+export { Chart, BarChart, LineChart, PieChart, RadarChart, FunnelChart, ScatterChart, TreemapChart } from './Chart';
 export type {
   ChartProps,
   BarChartProps,
@@ -351,6 +351,11 @@ export type {
   PieChartProps,
   RadarChartProps,
   FunnelChartProps,
+  ScatterChartProps,
+  ScatterPoint,
+  ScatterSeries,
+  TreemapChartProps,
+  TreemapNode,
   ChartDataPoint,
   ChartType,
   ChartMotion,
@@ -807,3 +812,51 @@ export type { TableSkeletonProps } from './TableSkeleton';
 export { FormSkeleton } from './FormSkeleton';
 export type { FormSkeletonProps } from './FormSkeleton';
 
+
+// 1.3.8 additions
+export { Stack } from './Stack';
+export type { StackProps, StackDirection, StackSpacing, StackAlign, StackJustify } from './Stack';
+
+export { Label } from './Label';
+export type { LabelProps, LabelSize, LabelTranslations } from './Label';
+
+export { Meter } from './Meter';
+export type { MeterProps, MeterSize, MeterStatus } from './Meter';
+
+export { NoSsr } from './NoSsr';
+export type { NoSsrProps } from './NoSsr';
+
+export { ClickAwayListener } from './ClickAwayListener';
+export type { ClickAwayListenerProps, ClickAwayEventName } from './ClickAwayListener';
+
+export { Toolbar, ToolbarSeparator } from './Toolbar';
+export type { ToolbarProps, ToolbarSeparatorProps, ToolbarOrientation, ToolbarVariant } from './Toolbar';
+
+export { Table, TableHead, TableBody, TableRow, TableCell } from './Table';
+export type {
+  TableProps,
+  TableSectionProps,
+  TableRowProps,
+  TableCellProps,
+  TableSize,
+  TableVariant,
+  TableCellAlign,
+} from './Table';
+
+export { OverflowList } from './OverflowList';
+export type { OverflowListProps } from './OverflowList';
+
+export { Splitter, SplitterPanel } from './Splitter';
+export type { SplitterProps, SplitterPanelProps, SplitterOrientation } from './Splitter';
+
+export { Menubar } from './Menubar';
+export type { MenubarProps, MenubarMenu, MenubarItem } from './Menubar';
+
+export { MonthPicker } from './MonthPicker';
+export type { MonthPickerProps, MonthPickerTranslations } from './MonthPicker';
+
+export { WeekPicker } from './WeekPicker';
+export type { WeekPickerProps, WeekRange, WeekPickerTranslations } from './WeekPicker';
+
+export { DateTimePicker } from './DateTimePicker';
+export type { DateTimePickerProps } from './DateTimePicker';

@@ -22,6 +22,10 @@ const DATA_TABLE_PROPS = [
   { name: 'compact', type: 'boolean', description: 'Reduced row padding' },
   { name: 'stickyHeader', type: 'boolean', description: 'Pin header while scrolling' },
   { name: 'maxHeight', type: 'string | number', description: 'Scrollable body max height' },
+  { name: 'selectable', type: 'boolean', default: 'false', description: 'New in 1.3.8. Adds a checkbox column with select all' },
+  { name: 'selectedKeys', type: '(string | number)[]', description: 'Controlled selected row keys' },
+  { name: 'onSelectionChange', type: '(keys: (string | number)[]) => void', description: 'Called with the new selection' },
+  { name: 'translations', type: '{ selectAll?: string; selectRow?: string }', description: 'Accessible labels for the checkboxes' },
 ];
 
 const DataTablePage: FC = () => {

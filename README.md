@@ -1,8 +1,11 @@
-# @forgedevstack/bear
+# Bear UI
 
-React components, a theme provider, and AeroCraft tokens. Version 1.3.6 in this repository. Publishing happens when this release is merged to main.
+React components, a theme provider, and AeroCraft-powered styles.
 
-Author: John Yaghobieh. Docs: [bearui.com](https://bearui.com). Package: [@forgedevstack/bear](https://www.npmjs.com/package/@forgedevstack/bear).
+Package: [@forgedevstack/bear](https://www.npmjs.com/package/@forgedevstack/bear)
+Version in this repository: 1.3.8
+Documentation: [bearui.com](https://bearui.com)
+Author: John Yaghobieh
 
 ## Install
 
@@ -10,57 +13,39 @@ Author: John Yaghobieh. Docs: [bearui.com](https://bearui.com). Package: [@forge
 npm install @forgedevstack/bear
 ```
 
-That install is the component set and the theme. Icons are a separate package. Charts still ship inside the core build today, and they also have a dedicated package entry so you can import them on their own.
+The core package contains the components, hooks, and the theme. Optional libraries live in separate packages:
 
-```bash
-npm install @forgedevstack/bear-grid
-npm install @forgedevstack/bear-blocks
-npm install @forgedevstack/bear-icons
-npm install @forgedevstack/bear-x-charts
-npm install @forgedevstack/bear-x-ai
-npm install @forgedevstack/bear-x-code
-npm install @forgedevstack/bear-map
-npm install @forgedevstack/kanban
-npm install @forgedevstack/calendar
-```
+| Package | Purpose |
+|---|---|
+| @forgedevstack/bear-icons | Icon set |
+| @forgedevstack/bear-grid | Advanced data grid (pin, grouping, Excel export) |
+| @forgedevstack/bear-blocks | Page-level blocks such as DashboardBlock and ListBlock |
+| @forgedevstack/bear-x-charts | Charts as a standalone entry |
+| @forgedevstack/bear-x-ai | AI chat building blocks |
+| @forgedevstack/bear-x-code | Code editing components |
+| @forgedevstack/bear-map | Map component |
+| @forgedevstack/kanban | Kanban board |
+| @forgedevstack/calendar | Event calendar and timeline |
 
-`@forgedevstack/bear-icons` and `@forgedevstack/calendar` are on npm (`calendar` is 1.0.1 there; 1.0.2 with the event calendar is in this repo). Charts, AI, code, map, and kanban are not on npm yet.
+Some of these are not published to npm yet. The portal libraries page lists the current status.
 
-Media playback stays [Torch](https://www.npmjs.com/package/@forgedevstack/torch). The rich text editor stays [Ink](https://www.npmjs.com/package/@forgedevstack/ink).
+## Quick start
 
-## Bundle size
-
-Sizes change with each publish. Open Bundlephobia for the package you are about to add:
-
-- [Core](https://bundlephobia.com/package/@forgedevstack/bear)
-- [Icons](https://bundlephobia.com/package/@forgedevstack/bear-icons)
-- [Charts](https://bundlephobia.com/package/@forgedevstack/bear-x-charts)
-- [AI](https://bundlephobia.com/package/@forgedevstack/bear-x-ai)
-- [Code](https://bundlephobia.com/package/@forgedevstack/bear-x-code)
-- [Map](https://bundlephobia.com/package/@forgedevstack/bear-map)
-- [Kanban](https://bundlephobia.com/package/@forgedevstack/kanban)
-- [Calendar](https://bundlephobia.com/package/@forgedevstack/calendar)
-
-The portal product pages and the libraries page have the same link as a button.
-
-## Provider
-
-Import the stylesheet once, then wrap the tree.
+Import the stylesheet once and wrap your tree in the provider.
 
 ```tsx
 import '@forgedevstack/bear/styles.css';
-import { BearProvider, Button, Card, CardBody, Typography } from '@forgedevstack/bear';
+import { BearProvider, Button, Card, CardBody, Stack, Typography } from '@forgedevstack/bear';
 
 export function App() {
   return (
-    <BearProvider
-      colorScheme="system"
-      theme={{ colors: { primary: '#ec4899' } }}
-    >
+    <BearProvider colorScheme="system" theme={{ colors: { primary: '#ec4899' } }}>
       <Card>
         <CardBody>
-          <Typography variant="h4">Bear</Typography>
-          <Button variant="primary">Save</Button>
+          <Stack spacing={3}>
+            <Typography variant="h4">Bear</Typography>
+            <Button variant="primary">Save</Button>
+          </Stack>
         </CardBody>
       </Card>
     </BearProvider>
@@ -68,109 +53,64 @@ export function App() {
 }
 ```
 
-`colorScheme` is `light`, `dark`, or `system`. Dark mode follows the `.dark` class from the provider.
+`colorScheme` accepts `light`, `dark`, or `system`. Dark mode follows the `.dark` class set by the provider.
 
-## Charts
+## What is new in 1.3.8
 
-```tsx
-import { BarChart } from '@forgedevstack/bear-x-charts';
-import '@forgedevstack/bear/styles.css';
+New components:
 
-<BarChart
-  data={[
-    { label: 'Jan', value: 30 },
-    { label: 'Feb', value: 45 },
-  ]}
-  showLabels
-/>
-```
+- Layout and structure: Stack, Table (with TableHead, TableBody, TableRow, TableCell), Splitter (with SplitterPanel), OverflowList
+- Forms and pickers: Label, MonthPicker, WeekPicker, DateTimePicker
+- Navigation and actions: Toolbar (with ToolbarSeparator), Menubar
+- Utilities: NoSsr, ClickAwayListener
+- Data display: Meter, ScatterChart, TreemapChart
 
-Chart views in this repo: `bar`, `line`, `area`, `pie`, `donut`, `radar`, `funnel`, `stacked`. Pie also has `full`, `half`, and `rose`. Sparkline, Gauge, RingProgress, Heatmap, and TimelineChart sit next to those. Motion is `grow`, `fade`, `scale`, or `none`, and `animated` is a boolean. These are zero-dependency SVG charts. They are not Chart.js plugins.
+Enhancements:
 
-## Icons
+- Tabs accepts `orientation="vertical"` and supports arrow, Home, and End keys in the tab list.
+- DataTable supports row selection through `selectable`, `selectedKeys`, and `onSelectionChange`.
 
-```tsx
-import { SearchIcon } from '@forgedevstack/bear-icons';
-
-<SearchIcon size={24} />
-```
-
-## Calendar
-
-Peer of Bear. 1.0.2 adds the event month and the resource timeline. Popups and filters use Bear.
-
-```tsx
-import { EventCalendar, EventTimeline } from '@forgedevstack/calendar';
-import '@forgedevstack/calendar/styles.css';
-import '@forgedevstack/bear/styles.css';
-
-<EventCalendar events={events} mode="dark" />
-<EventTimeline events={events} />
-```
-
-## Map and kanban
-
-```tsx
-import { Map } from '@forgedevstack/bear-map';
-import { Kanban } from '@forgedevstack/kanban';
-```
-
-Hooks stay on core. Date pickers stay on core.
-
-## CLI
-
-Forge CLI is the installer that exists today.
-
-```bash
-npx create-forge my-app
-```
-
-When you select Bear, the CLI prints the Lotso mascot and asks which libraries to include: icons, charts, AI, code, map, kanban, and calendar. It then asks for the primary color. `--yes` selects Bear and those libraries.
-
-Add one package to an existing app:
-
-```bash
-forge add bear
-forge add bear-icons
-forge add calendar
-```
-
-`forge add bear` asks the same library question. Icons and calendar install from npm. Charts, AI, code, map, and kanban are recorded in a comment in `src/main.tsx` until those packages are published, so the install does not fail on a missing package.
-
-`npx @forgedevstack/bear-cli` is the name reserved for a Bear-only binary. That binary is not published, so those commands do not run yet.
-
-## What 1.3.6 adds
-
-- `bear_flutter` in `packages/bear_flutter`. Free widgets on the Bear tokens.
-- `@forgedevstack/bear-grid`. Pin, grouping, and Excel export. The watermark clears with a license key. Pro is $9 a year. DataTable stays free.
-- `@forgedevstack/bear-blocks`. Free `DashboardBlock`.
-- Portal pricing, Storybook entries, and sandbox recipes.
-- `@forgedevstack/bear-icons` is called out on the home page and the libraries list.
-
-## What 1.3.5 adds
-
-- Optional packages: `@forgedevstack/bear-x-charts`, `@forgedevstack/bear-x-ai`, `@forgedevstack/bear-x-code`, `@forgedevstack/bear-map`, `@forgedevstack/kanban`.
-- Overlay open and close motion on the panel: `none`, `fade`, `slide-down`, `scale`, `fold`, `elastic`, `reveal`, `expand`. The default is `fold`.
-- Portal product pages for each library, with a Bundlephobia button.
-- `@forgedevstack/calendar` 1.0.2: event calendar, resource filter, side editor, and timeline.
+See [CHANGELOG.md](CHANGELOG.md) for the full list. There are no breaking changes in this release.
 
 ## Components
 
 | Area | Examples |
 |---|---|
-| Actions | Button, ButtonGroup, ToggleGroup, FAB, SplitButton |
-| Forms | Input, Select, Checkbox, Radio, Switch, Slider, DatePicker, TimePicker |
+| Actions | Button, ButtonGroup, ToggleGroup, Fab, SplitButton, Toolbar, Menubar |
+| Forms | Input, Select, Checkbox, Radio, Switch, Slider, Label, DatePicker, TimePicker, DateTimePicker, MonthPicker, WeekPicker |
 | Overlays | Modal, Drawer, AlertDialog, Popover, Tooltip, Menu, CommandPalette |
-| Feedback | Alert, Toast, Spinner, Progress, Skeleton, Badge |
-| Layout | Container, Flex, Grid, Paper, Divider, ScrollArea |
-| Data | DataTable, Chart, Calendar, Timeline |
+| Feedback | Alert, Toast, Spinner, Progress, Meter, Skeleton, Badge |
+| Layout | Container, Flex, Stack, Grid, Paper, Divider, ScrollArea, Splitter, OverflowList |
+| Data | DataTable, Table, Chart, Calendar, Timeline |
+| Utilities | NoSsr, ClickAwayListener, Portal, VisuallyHidden |
 
-## Scripts
+Charts are zero-dependency SVG components: bar, line, area, pie, donut, radar, funnel, stacked, scatter, and treemap, plus Sparkline, Gauge, RingProgress, and Heatmap.
+
+## Conventions
+
+Every component follows the same structure: `Name.tsx`, `Name.types.ts`, `Name.const.ts`, and `index.ts`. Components use the `Bear-Name` class prefix, named exports, a `testId` prop, and an optional `id` that is generated when omitted. Text that users read, such as accessible labels, is exposed through props with defaults so it can be translated.
+
+## Development
 
 ```bash
-npm run build
-cd portal && npm run test:e2e:smoke
+npm install
+npm run build          # library build into dist/
+npx tsc --noEmit -p .  # type check
+
+cd portal
+npm install
+npm run dev            # portal on Vite and Storybook on port 6006
+npm run build          # portal and Storybook production build
 ```
+
+The portal links to the local build through `"@forgedevstack/bear": "file:.."`, so build the library first and the portal picks up the changes.
+
+## Release checklist
+
+1. Update the version with `npm version <x.y.z> --no-git-tag-version`.
+2. Add the entry to `CHANGELOG.md` and `portal/src/constants/changelog.const.ts`.
+3. Add or update the portal page, props table, and Storybook story for each component.
+4. Run the root build, then the portal build.
 
 ## License
 
